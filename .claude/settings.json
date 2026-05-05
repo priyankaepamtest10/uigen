@@ -1,0 +1,87 @@
+{
+  "description": "UIGen - AI-powered React component generator",
+  "permissions": {
+    "allowed": [
+      
+      {
+        "tool": "Bash",
+        "prompt": "npm run dev",
+        "reason": "Start development server"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "npm run dev:daemon",
+        "reason": "Start dev server in background"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "npm test",
+        "reason": "Run test suite"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "npm run build",
+        "reason": "Build for production"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "npm run setup",
+        "reason": "Setup dependencies and database"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "npm install *",
+        "reason": "Install npm packages"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "npx prisma *",
+        "reason": "Run Prisma commands"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "git status",
+        "reason": "Check git status"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "git diff *",
+        "reason": "View git changes"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "git log *",
+        "reason": "View git history"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "ps aux | grep *",
+        "reason": "Check running processes"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "lsof -ti:3000",
+        "reason": "Check port 3000 usage"
+      },
+      {
+        "tool": "Bash",
+        "prompt": "kill *",
+        "reason": "Stop processes"
+      }
+    ],
+    "mcp": {
+      "allow": ["mcp__playwright"],
+      "deny": []
+    }
+  },
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "hooks": {
+    "BeforeExitWorktree": "npm test",
+    "BeforeCommit": "npm test"
+  },
+  "commands": {
+    "audit": ".claude/commands/audit.md"
+  }
+}
